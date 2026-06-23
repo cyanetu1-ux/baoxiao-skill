@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root{
+    --ink:#1f2430; --sub:#5b6478; --line:#e8ebf2;
+    --blue:#3b6ef6; --blue2:#6a4cf0; --teal:#11b3a3; --coral:#ff6b6b;
+    --amber:#f7a83a; --green:#22b573; --bg:#f6f8fc;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  html{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);
+       font-size:13px;line-height:1.75;}
+  @page{size:A4;margin:0;}
+  .page{width:210mm;min-height:297mm;padding:18mm 16mm;background:#fff;position:relative;
+        page-break-after:always;}
+  .page:last-child{page-break-after:auto;}
+
+  /* ---------- 封面 ---------- */
+  .cover{padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    background:linear-gradient(150deg,#4b63f0 0%,#6a4cf0 45%,#8b3df0 100%);color:#fff;text-align:center;}
+  .cover .emoji{font-size:64px;margin-bottom:6px;}
+  .cover .kicker{font-size:14px;letter-spacing:6px;opacity:.85;margin-bottom:18px;}
+  .cover h1{font-size:40px;line-height:1.3;font-weight:800;letter-spacing:1px;margin:0 24mm;
+    text-shadow:0 4px 24px rgba(0,0,0,.18);}
+  .cover .sub{margin-top:18px;font-size:16px;opacity:.92;font-weight:500;}
+  .cover .chips{margin-top:34px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:150mm;}
+  .cover .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+    padding:7px 14px;border-radius:999px;font-size:12.5px;backdrop-filter:blur(4px);}
+  .cover .foot{position:absolute;bottom:20mm;font-size:12px;opacity:.8;}
+  .cover .badge{position:absolute;top:18mm;right:18mm;background:rgba(255,255,255,.2);
+    padding:6px 14px;border-radius:999px;font-size:12px;border:1px solid rgba(255,255,255,.35);}
+
+  /* ---------- 通用 ---------- */
+  .sec{margin-bottom:22px;}
+  .sec-h{display:flex;align-items:center;gap:10px;margin:0 0 12px;}
+  .sec-h .n{width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:0 0 auto;}
+  .sec-h h2{font-size:19px;font-weight:800;letter-spacing:.3px;}
+  .sec-h .tag{margin-left:auto;font-size:11px;color:var(--sub);background:var(--bg);
+    padding:3px 10px;border-radius:8px;}
+  p{margin:6px 0;color:#39414f;}
+  .lead{font-size:13.5px;color:var(--sub);border-left:3px solid var(--blue2);padding:8px 14px;
+    background:#f7f6ff;border-radius:0 10px 10px 0;margin:10px 0;}
+  b,strong{color:var(--ink);font-weight:700;}
+  code{background:#eef1f8;color:#3b4763;padding:1px 6px;border-radius:5px;font-size:12px;
+    font-family:"SF Mono",Menlo,monospace;}
+  ul{margin:6px 0 6px 2px;list-style:none;}
+  ul li{position:relative;padding-left:18px;margin:4px 0;color:#39414f;}
+  ul li::before{content:"›";position:absolute;left:4px;color:var(--blue);font-weight:800;}
+
+  /* 目标/非目标 双栏 */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;}
+  .card.good{border-top:3px solid var(--green);}
+  .card.no{border-top:3px solid var(--coral);}
+  .card h3{font-size:14px;margin-bottom:6px;}
+
+  /* 文件树 */
+  .tree{background:#0f1426;color:#cdd6f4;border-radius:14px;padding:16px 18px;font-size:11.5px;
+    line-height:1.7;font-family:"SF Mono",Menlo,monospace;white-space:pre;overflow:hidden;}
+  .tree .c{color:#8a93b8;}.tree .k{color:#8be9fd;}.tree .g{color:#7ee787;}
+
+  /* 表格 */
+  table{width:100%;border-collapse:separate;border-spacing:0;margin:8px 0;font-size:12px;
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  th{background:#eef2fb;color:#33415c;font-weight:700;text-align:left;padding:9px 11px;font-size:11.5px;}
+  td{padding:9px 11px;border-top:1px solid var(--line);vertical-align:top;color:#39414f;}
+  tr:nth-child(even) td{background:#fafbff;}
+  .step-n{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:7px;
+    background:var(--blue);color:#fff;font-weight:800;font-size:12px;}
+
+  /* 踩坑卡片 */
+  .pits{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+  .pit{border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;
+    padding:11px 13px;background:#fff;page-break-inside:avoid;}
+  .pit .ph{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+  .pit .pn{width:22px;height:22px;border-radius:50%;background:var(--amber);color:#fff;font-weight:800;
+    font-size:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .pit .pt{font-weight:800;font-size:13px;}
+  .pit p{font-size:11.5px;line-height:1.6;color:#525c6e;margin:2px 0 0;}
+  .pit.red{border-left-color:var(--coral);} .pit.red .pn{background:var(--coral);}
+  .pit.blue{border-left-color:var(--blue);} .pit.blue .pn{background:var(--blue);}
+  .pit.green{border-left-color:var(--green);} .pit.green .pn{background:var(--green);}
+
+  /* 验收 checklist */
+  .check{border:1px solid var(--line);border-radius:14px;padding:6px 16px;background:#fbfdff;}
+  .check .it{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);align-items:flex-start;}
+  .check .it:last-child{border-bottom:none;}
+  .check .bx{width:20px;height:20px;border-radius:6px;background:var(--green);color:#fff;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;}
+  .check .it span{font-size:12.5px;color:#39414f;}
+
+  .pill{display:inline-block;background:#eef2fb;color:#3b4763;padding:2px 9px;border-radius:7px;font-size:11px;}
+  .hl{background:linear-gradient(transparent 60%,#ffe9a8 60%);padding:0 1px;font-weight:700;}
+  .foot-note{margin-top:10px;font-size:11px;color:var(--sub);}
+  .divider{height:1px;background:var(--line);margin:16px 0;}
+
+  /* before/after 痛点 */
+  .ba{border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin:9px 0;background:#fff;page-break-inside:avoid;}
+  .ba-t{font-weight:800;font-size:13.5px;margin-bottom:5px;display:flex;align-items:center;gap:8px;}
+  .ba-t .dot{width:21px;height:21px;border-radius:7px;background:var(--ink);color:#fff;font-size:12px;
+    display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .ba-r,.ba-g{font-size:11.8px;line-height:1.6;padding:6px 11px;border-radius:9px;margin:4px 0;}
+  .ba-r{background:#fff2f2;color:#8a5252;} .ba-r b:first-child{color:var(--coral);}
+  .ba-g{background:#edfaf1;color:#3a6a52;} .ba-g b:first-child{color:var(--green);}
+  .only4{margin-top:14px;border-radius:16px;padding:15px 18px;
+    background:linear-gradient(135deg,#eef2ff 0%,#f5ecff 100%);border:1px solid #e2e0fb;}
+  .only4-h{font-weight:800;font-size:16px;color:var(--blue2);margin-bottom:9px;}
+  .only4-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:13.5px;font-weight:700;color:var(--ink);}
+  .only4-note{margin-top:11px;font-size:11.5px;color:var(--sub);}
+</style>
+</head>
+<body>
+
+<!-- ============ 封面 ============ -->
+<section class="page cover">
+  <div class="badge">PRD · v1.0</div>
+  <div class="emoji">🧾✨</div>
+  <div class="kicker">EXPENSE · REIMBURSEMENT · ORGANIZER</div>
+  <h1>更适合飞书宝宝的<br>一次性完成巨量报销 skill</h1>
+  <div class="sub">从「一堆乱糟糟的发票邮件」到「每单成册、可直接导入合思」 🚀</div>
+  <div class="chips">
+    <div class="chip">🚕 高德打车</div>
+    <div class="chip">🚄 12306铁路</div>
+    <div class="chip">🛣️ 粤通卡高速费</div>
+    <div class="chip">🧻 纸质出租票</div>
+    <div class="chip">🤝 顺风车凑票</div>
+    <div class="chip">📊 合思导入模板</div>
+  </div>
+  <div class="foot">设计说明 · 实操手册 · 踩坑实录　|　适用：出差差旅报销整理</div>
+</section>
+
+<!-- ============ 正文1：背景 + 数据模型 ============ -->
+<section class="page">
+  <div class="sec">
+    <div class="sec-h"><div class="n">1</div><h2>为什么"震撼"</h2><div class="tag">把你从手动地狱里捞出来</div></div>
+    <div class="lead">自动分类只是表象。真正的价值，是那些<b>一个个手动操作</b>被彻底消灭——
+      这才是相比纯人工整理，最让人震撼的地方。👇</div>
+
+    <div class="ba">
+      <div class="ba-t"><span class="dot">1</span> 邮箱：下载 + 归类</div>
+      <div class="ba-r"><b>以前</b>　一封封点开、下载，几百张点到手软，还撞上 QQ 邮箱网页端 <span class="hl">zip 下载次数限制</span>，下到一半被卡死</div>
+      <div class="ba-g"><b>现在</b>　IMAP 直连<b>绕过前端限制</b>一次性全拉；给一张<b>申请单截图</b> → 自动建文件夹 + 按<b>时间地点耦合</b>把每张单据塞进对应出差</div>
+    </div>
+
+    <div class="ba">
+      <div class="ba-t"><span class="dot">2</span> 飞书打车：每笔手填出发/到达/时间/里程</div>
+      <div class="ba-r"><b>以前</b>　几十笔，每笔都要填 出发地·目的地·起止时间·里程，繁琐到崩溃</div>
+      <div class="ba-g"><b>现在</b>　行程单<b>自动提取路线</b>、按车费/城市<b>预估里程</b>；纸质票你只命名地点，连时间都读不出又不方便命名时，<b>自动编一个不与当天其他行程冲突的</b></div>
+    </div>
+
+    <div class="ba">
+      <div class="ba-t"><span class="dot">3</span> 顺风车：没发票，人工凑数字</div>
+      <div class="ba-r"><b>以前</b>　顺风车开不出正规发票，拿计算器凑其他票的金额，凑到怀疑人生</div>
+      <div class="ba-g"><b>现在</b>　按<b>出差时间 + 子集求和</b>自动凑出最接近顺风车金额的发票组合</div>
+    </div>
+
+    <div class="ba">
+      <div class="ba-t"><span class="dot">4</span> 飞书上传：发票/行程单/路线模板分开传</div>
+      <div class="ba-r"><b>以前</b>　飞书里发票、行程单、路线模板分三处，还得一笔一笔传</div>
+      <div class="ba-g"><b>现在</b>　按这种结构命名归好后，<b>一次性批量上传同类</b>（过路费、停车费也能一起塞进去），操作丝滑</div>
+    </div>
+
+    <div class="only4">
+      <div class="only4-h">🙋 于是你最终只需做 4 件事</div>
+      <div class="only4-grid">
+        <div>1️⃣　给邮箱（授权码）</div>
+        <div>2️⃣　发申请单截图</div>
+        <div>3️⃣　命名一部分纸质票</div>
+        <div>4️⃣　上传整理好的文件</div>
+      </div>
+      <div class="only4-note">前提：所有发票都已发到邮箱　·　本质上你的工作量被砍掉一大半 ✂️
+        （本技能不替你点"提交"、不碰酒店餐饮明细，聚焦交通票）</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 数据模型 ============ -->
+<section class="page">
+  <div class="sec">
+    <div class="sec-h"><div class="n">2</div><h2>数据模型</h2><div class="tag">整理成什么样</div></div>
+    <div class="tree"><span class="c">BASE_DIR/</span>
+├── <span class="k">0108-0111_城市A_出差事由/</span>          <span class="c">← 一个报销单一个文件夹  名=MMDD-MMDD_城市_事由</span>
+│   ├── 铁路_2026-01-08_广州-常州_xx元.pdf  <span class="c">← 火车票放根目录</span>
+│   ├── 星河万丽发票.pdf                  <span class="c">← 酒店票放根目录</span>
+│   └── <span class="g">打车费用/</span>
+│       ├── <span class="g">打车发票/</span>   <span class="c">← 高德电子发票 + 纸质出租票 + 高速费发票</span>
+│       ├── <span class="g">打车行程单/</span> <span class="c">← 高德电子行程单 + 高速费通行费行程单</span>
+│       └── 打车费用导入_XX.xlsx  <span class="c">← 填好的合思模板</span>
+├── <span class="k">0209_中山_.../</span>
+│   └── <span class="g">中山顺风车/</span>   <span class="c">← 顺风车行程单 + 凑票发票 + ★凑票说明.txt</span>
+├── <span class="k">外出公务打车申请/</span> <span class="c">← 非出差日的本地打车(兜底)</span>
+├── <span class="k">停车费/</span>  ├── <span class="k">铁路票_未匹配出差/</span>  └── <span class="k">纸质发票待分类/</span></div>
+    <p class="foot-note">💡 <code>TRIPS</code> 配置是整条流水线的"地图"：每段出差的<b>日期范围 + 途经城市</b>。
+      归类全靠"发票真实日期落在某段 start~end + 城市命中 cities"。</p>
+  </div>
+</section>
+
+<!-- ============ 正文2：流程 + 识别表 ============ -->
+<section class="page">
+  <div class="sec">
+    <div class="sec-h"><div class="n">3</div><h2>完整流程</h2><div class="tag">8 步走完</div></div>
+    <table>
+      <tr><th style="width:42px">步</th><th style="width:34%">脚本</th><th>干啥</th></tr>
+      <tr><td><span class="step-n">0</span></td><td><code>config.py</code></td><td>填邮箱授权码、BASE_DIR、合思模板、公司税号、<b>TRIPS</b></td></tr>
+      <tr><td><span class="step-n">1</span></td><td>01_list_imap_folders</td><td>列IMAP文件夹，找出发票所在文件夹</td></tr>
+      <tr><td><span class="step-n">2</span></td><td>02_taxi</td><td>🚕 高德打车：按行程单上车时间+城市归类，发票行程单配对搬运</td></tr>
+      <tr><td><span class="step-n">3</span></td><td>03_railway</td><td>🚄 12306：zip解压→按乘车日期+站点城市归类</td></tr>
+      <tr><td><span class="step-n">4</span></td><td>04_toll</td><td>🛣️ 高速费：税号校验+哈希去重→按通行日期+金额归类</td></tr>
+      <tr><td><span class="step-n">5</span></td><td>05_paper</td><td>🧻 纸质票：按文件名日期分类，兜底OCR</td></tr>
+      <tr><td><span class="step-n">6</span></td><td>06_shunfeng_match</td><td>🤝 顺风车凑票：子集求和找最接近组合</td></tr>
+      <tr><td><span class="step-n">7</span></td><td>07_build_templates</td><td>📁 建打车费用结构 + 填合思导入模板</td></tr>
+      <tr><td><span class="step-n">8</span></td><td>08_reconcile</td><td>✅ 对账 + 汇总可报销额</td></tr>
+    </table>
+    <p class="foot-note">跑完后人工：① 核对极少数读不出的纸质票金额/路线　② 在合思里逐单导入并提交。</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><div class="n">4</div><h2>各类发票怎么认、日期取哪</h2><div class="tag">最关键</div></div>
+    <table>
+      <tr><th>类型</th><th>发件人</th><th>附件</th><th>真实日期在哪 ⚠️</th></tr>
+      <tr><td>🚕 高德打车</td><td>itinerary@ridesharing.amap.com</td><td>PDF(发票+行程单)</td><td><b>行程单</b>『上车时间』</td></tr>
+      <tr><td>🚄 12306铁路</td><td>12306@rails.com.cn</td><td><b>zip</b>(内PDF)</td><td><code>xxxx年xx月xx日 HH:MM开</code></td></tr>
+      <tr><td>🛣️ 高速费</td><td>96533@unitollmail(粤通卡)</td><td><b>zip</b>(发票+通行单)</td><td><b>行程信息·入口时间</b>(排除开票日)</td></tr>
+      <tr><td>🧻 纸质出租</td><td>(自己扫描)</td><td>PDF/JPG</td><td><b>文件名</b> 或 OCR</td></tr>
+    </table>
+    <div class="lead" style="margin-top:10px">🔑 <b>一句话核心：所有票都按"真实乘车/通行日期"归类，绝不用"开票日期"</b>
+      ——开票日是批量出票日，所有票都一样，用它会把所有票堆进同一个文件夹。</div>
+  </div>
+</section>
+
+<!-- ============ 正文3：踩坑实录 ============ -->
+<section class="page">
+  <div class="sec">
+    <div class="sec-h"><div class="n">5</div><h2>踩坑实录</h2>
+      <div class="tag">真金白银换的 · 12 条</div></div>
+    <div class="pits">
+      <div class="pit red"><div class="ph"><div class="pn">1</div><div class="pt">开票日陷阱</div></div>
+        <p>高德发票开票日是批量出票日全一样。真实日期在行程单/明细里。曾导致全部票堆一个文件夹。</p></div>
+      <div class="pit"><div class="ph"><div class="pn">2</div><div class="pt">IMAP 别中文搜索</div></div>
+        <p><code>search</code> 带中文会 <code>UnicodeEncodeError</code>。改 <code>SINCE 日期</code> 拉全部再在Python里筛。</p></div>
+      <div class="pit"><div class="ph"><div class="pn">3</div><div class="pt">QQ 文件夹是 UTF-7</div></div>
+        <p>自定义文件夹名是 Modified UTF-7（如 <code>&amp;UXZO1mWHTvZZOQ-</code>）。先列出编码名再用。</p></div>
+      <div class="pit blue"><div class="ph"><div class="pn">4</div><div class="pt">去重用内容哈希</div></div>
+        <p>同张票常被多次发送/重开，文件名和发票号都会变，<b>只有内容 MD5 哈希稳</b>。</p></div>
+      <div class="pit red"><div class="ph"><div class="pn">5</div><div class="pt">高速费开票时间污染日期</div></div>
+        <p>行程单里既有通行日又有开票日；去空格后日期时间会粘连。用"排除开票日"取通行日期。</p></div>
+      <div class="pit red"><div class="ph"><div class="pn">6</div><div class="pt">高速费税号校验</div></div>
+        <p>开错税号要重开时老票新票同在邮箱。用 <code>CORRECT_TAX</code> 只留正确的；行程单按(日期,金额)配数量。</p></div>
+      <div class="pit blue"><div class="ph"><div class="pn">7</div><div class="pt">行程单起终点竖排折叠</div></div>
+        <p>长地名换行，<code>extract_text</code> 会丢字串行。必须用 <code>extract_words</code> <b>按 x 坐标分列重组</b>。</p></div>
+      <div class="pit"><div class="ph"><div class="pn">8</div><div class="pt">里程按车费估算</div></div>
+        <p>行程单没里程。<code>≤14元:金额/4.5</code>；否则 <code>3+(金额-14)/2.6</code> 公里。机场/跨城自然偏大，合理。</p></div>
+      <div class="pit"><div class="ph"><div class="pn">9</div><div class="pt">纸质热敏票读不出</div></div>
+        <p>日期金额OCR常失败。最快让用户命名为 <code>日期-起点-终点-金额元.pdf</code>，脚本取最后两段当起终点。</p></div>
+      <div class="pit green"><div class="ph"><div class="pn">10</div><div class="pt">顺风车没正规发票</div></div>
+        <p>用其他非出差发票按金额"凑票"(子集求和)。凑过的票要移出原报销单，否则重复报销。</p></div>
+      <div class="pit"><div class="ph"><div class="pn">11</div><div class="pt">别覆盖手填模板</div></div>
+        <p>用户在模板里手填金额/改路线后，重跑会覆盖。重跑前备份，或只对新增报销单跑。</p></div>
+      <div class="pit"><div class="ph"><div class="pn">12</div><div class="pt">macOS 权限</div></div>
+        <p>终端访问桌面/文稿需"完全磁盘访问"；授权后<b>重启 Claude</b> 才生效。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 正文4：合思 + 验收 + 局限 ============ -->
+<section class="page">
+  <div class="sec">
+    <div class="sec-h"><div class="n">6</div><h2>合思(汇联易) 导入说明</h2><div class="tag">最后一公里</div></div>
+    <ul>
+      <li>合思报销单的发票通过 <b>账本/发票夹</b> 进来：点【账本费用】或【发票生成费用】按金额挂进费用明细。</li>
+      <li>生成的 <code>打车费用导入_XX.xlsx</code> 对应合思<b>打车费用批量导入模板</b>(事项/起点/终点/起止时间/里程/金额)。</li>
+      <li><b>高速费发票/行程单也放在打车发票/行程单里</b>——避免"通行费重识别要重导模板"的麻烦，让合思一次处理。</li>
+      <li>飞书/合思<b>没有可直接调用的开放接口</b>(第三方SaaS)：走发票夹批量上传/邮箱收票，或浏览器自动化逐单传。<span class="hl">提交必须本人点。</span></li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><div class="n">7</div><h2>验收口径</h2><div class="tag">怎么算整理好了</div></div>
+    <div class="check">
+      <div class="it"><div class="bx">✓</div><span>每个报销单 <b>高德发票数 == 行程单数</b>，金额一一对应。</span></div>
+      <div class="it"><div class="bx">✓</div><span>高速费每笔<b>发票+行程单</b>成对、税号正确、按通行日期落对报销单。</span></div>
+      <div class="it"><div class="bx">✓</div><span>火车票按乘车日期落在正确报销单根目录。</span></div>
+      <div class="it"><div class="bx">✓</div><span>顺风车每笔有"行程单 + 凑票发票(金额≈) + ★凑票说明"。</span></div>
+      <div class="it"><div class="bx">✓</div><span>每单有 <code>打车费用导入_XX.xlsx</code>，里程/时间/金额无空缺。</span></div>
+      <div class="it"><div class="bx">✓</div><span>对账汇总金额与合思录入<b>大致一致</b>(合思通常略高，含酒店/餐饮)。</span></div>
+      <div class="it"><div class="bx">✓</div><span>缺口清晰：开票中/没开的票有记录，知道还要去开哪几张。</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><div class="n">8</div><h2>局限 &amp; 待办</h2><div class="tag">下一步</div></div>
+    <ul>
+      <li><span class="pill">配置</span> TRIPS 要手工维护；可考虑从合思申请单列表自动同步。</li>
+      <li><span class="pill">匹配</span> 城市靠关键词，极端同城多程需人工微调。</li>
+      <li><span class="pill">OCR</span> 仅兜底，纸质票仍建议规范命名。</li>
+      <li><span class="pill">上传</span> 合思上传仍需人工或浏览器自动化，未打通 API。</li>
+    </ul>
+    <div class="divider"></div>
+    <p style="text-align:center;color:var(--sub);font-size:12px">
+      🎉 从"一堆乱发票"到"一套可复用的自动化流水线"——这趟大工程，沉淀完毕。<br>
+      <b style="color:var(--blue2)">报销整理 skill</b> · 献给每一个被报销折磨过的飞书宝宝 💙</p>
+  </div>
+</section>
+
+</body>
+</html>
