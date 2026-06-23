@@ -1,0 +1,4 @@
+# 核心依赖（处理电子发票必装，体积小）
+# 安装：pip3 install -r requirements.txt
+pdfplumber
+openpyxl

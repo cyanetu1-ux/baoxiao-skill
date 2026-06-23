@@ -1,0 +1,6 @@
+# 可选：仅当需要识别「纸质票照片/扫描件」(scripts/05_paper.py) 时才装。
+# easyocr 会拖入 PyTorch，体积约 1GB+，并首次运行时下载模型。
+# 只处理电子发票（高德/12306/高速费）的话不用装。
+# 安装：pip3 install -r requirements-ocr.txt
+easyocr
+pymupdf
